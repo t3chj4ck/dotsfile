@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 home=$HOME
-foot yazi $home/Pictures/wallpaper/ --chooser-file=$home/script/wallpaper_dir
+kitty -e yazi $home/Pictures/wallpaper/ --chooser-file=$home/script/wallpaper_dir
 
 
 wallpaper=$(cat $home/script/wallpaper_dir)

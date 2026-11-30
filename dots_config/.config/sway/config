@@ -1,149 +1,142 @@
+workspace "10" output HDMI-A-1
+
+fractional_scale disable
+xwayland zero_scaling enable
+
+
 output eDP-1 scale 1.25
+
 set $mod Mod4
-set $term foot
+set $term kitty
 set $menu rofi -show run
-gaps outer 0
-gaps inner 0
-for_window [class="^.*"] border pixel 2
-client.focused #ffffff #ffffff #ffffff #ffffff
 
-xwayland disable
+exec ~/script/sway_start.sh 
 
-exec fcitx5 &
-exec nm-applet &
-exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
-exec wl-paste --type text --watch cliphist store -db-path /tmp/ &
-exec wl-paste --type image --watch cliphist store -db-path /tmp/ &
-exec mako &
-exec ~/script/swaybg_startup.sh &
-# exec kbuildsycoca6 --noincremental &
-exec waybar &
+
+font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
+default_border pixel 2
+default_floating_border pixel 2
+# hide_edge_borders smart
+
+# class                 border  bground  text    indicator  child_border
+client.focused          #fe8019 #fe8019 #282828 #fabd2f #fe8019
+client.focused_inactive #3c3836 #282828 #a89984 #d3869b #282828
+client.unfocused        #3c3836 #282828 #a89984 #d3869b #282828
+client.urgent           #fb4934 #cc241d #fbf1c7 #fb4934 #cc241d
+client.placeholder      #3c3836 #282828 #a89984 #d3869b #282828
+client.background       #282828
+
+# gaps outer 10
 
 floating_modifier $mod
 
-bindsym Print exec bash -c 'grim -g "$(slurp)" - | wl-copy && notify-send "screenshot"'
+focus_follows_mouse yes
+workspace_auto_back_and_forth no
 
-
-#clipboard
-bindsym $mod+v exec cliphist list | rofi -dmenu -p "clipboard history" | cliphist decode | wl-copy
-bindsym $mod+Shift+return exec $term
+# term/menu
 bindsym $mod+r exec $menu
-bindsym Mod1+F4 kill
-bindsym $mod+left focus left
-bindsym $mod+down focus down
-bindsym $mod+up focus up
-bindsym $mod+right focus right
-bindsym $mod+Shift+left move left
-bindsym $mod+Shift+down move down
-bindsym $mod+Shift+up move up
-bindsym $mod+Shift+right move right
-bindsym $mod+return fullscreen toggle
-bindsym $mod+h layout toggle split
-bindsym $mod+e exec dolphin
-bindsym $mod+space floating toggle
-bindsym $mod+a focus parent
+bindsym $mod+Shift+Return exec $term
 
+# toggle bar
+bindsym $mod+b bar mode toggle
 
-bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t 1000 "Volume" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)"%"}')"
-bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t 1000 "Volume" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)"%"}')"
-bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
-bindsym XF86MonBrightnessUp exec brightnessctl s 10%+ && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t 1000 "Brightness" "$(brightnessctl -m | awk -F, '{print $4}')"
-bindsym XF86MonBrightnessDown exec brightnessctl s 10%- && notify-send -h string:x-canonical-private-synchronous:sys-notify -u low -t 1000 "Brightness" "$(brightnessctl -m | awk -F, '{print $4}')"
-
-
-# Requires playerctl
-bindsym XF86AudioNext exec playerctl next
-bindsym XF86AudioPause exec playerctl play-pause
-bindsym XF86AudioPlay exec playerctl play-pause
-bindsym XF86AudioPrev exec playerctl previous
-
-
-#gamma
-bindsym $mod+Mod1+up exec ~/script/gamma.sh up
-
-bindsym $mod+Mod1+down exec ~/script/gamma.sh down
-
-
-#wallpaper
-bindsym $mod+Shift+w exec ~/script/swaybg.sh
-
-
-
-
-
-
-set $ws1 "1"
-set $ws2 "2"
-set $ws3 "3"
-set $ws4 "4"
-set $ws5 "5"
-set $ws6 "6"
-set $ws7 "7"
-set $ws8 "8"
-set $ws9 "9"
-set $ws10 "0"
-
-
-bindsym $mod+Shift+minus move scratchpad
-
-bindsym $mod+minus scratchpad show
-
-bindsym $mod+1 workspace number $ws1
-bindsym $mod+2 workspace number $ws2
-bindsym $mod+3 workspace number $ws3
-bindsym $mod+4 workspace number $ws4
-bindsym $mod+5 workspace number $ws5
-bindsym $mod+6 workspace number $ws6
-bindsym $mod+7 workspace number $ws7
-bindsym $mod+8 workspace number $ws8
-bindsym $mod+9 workspace number $ws9
-bindsym $mod+0 workspace number $ws10
-
-bindsym $mod+Shift+1 move container to workspace number $ws1
-bindsym $mod+Shift+2 move container to workspace number $ws2
-bindsym $mod+Shift+3 move container to workspace number $ws3
-bindsym $mod+Shift+4 move container to workspace number $ws4
-bindsym $mod+Shift+5 move container to workspace number $ws5
-bindsym $mod+Shift+6 move container to workspace number $ws6
-bindsym $mod+Shift+7 move container to workspace number $ws7
-bindsym $mod+Shift+8 move container to workspace number $ws8
-bindsym $mod+Shift+9 move container to workspace number $ws9
-bindsym $mod+Shift+0 move container to workspace number $ws10
-
-
-#nerd-font
-bindsym $mod+Shift+n exec cat "/home/t3chj4ck/nerdfont.txt" | rofi -dmenu -i | awk '{print $1}' | tr -d '\n' | wl-copy
-
-
-### keyboard layout
-input "type:keyboard" {
-    xkb_layout "us,ru"
-    xkb_options "grp:alt_space_toggle"
-}
+# focus
+bindsym $mod+j focus next
+bindsym $mod+k focus prev
 
 bindsym $mod+Shift+r reload
-bindsym $mod+m exit
 
-#app list
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_MENU_PREFIX=arch- DISPLAY
+bindsym $mod+Return exec --no-startup-id ~/script/i3-zoom.sh
 
-exec swayidle -w \
-    timeout 600 'loginctl lock-session' \
-    before-sleep 'loginctl lock-session' \
-    lock 'swaylock -f -c 000000 --indicator-idle-visible'
+##### dwm Mod+v clipmenu #####
+bindsym $mod+v exec cliphist list | rofi -dmenu -p clipboard | cliphist decode | wl-copy
 
-input "type:touchpad" {
-    tap enabled
+bindsym $mod+Tab workspace back_and_forth
+
+##### dwm Alt+F4 killclient #####
+bindsym Mod1+F4 kill
+
+# bindsym $mod+space layout toggle splith tabbed stacking
+
+bindsym $mod+t layout toggle splith tabbed
+# dwm Mod+t tile / Mod+f floating / Mod+m monocle
+# bindsym $mod+t layout default
+bindsym $mod+f split toggle
+bindsym $mod+m fullscreen toggle
+# dwm togglefloating
+bindsym $mod+space floating toggle
+bindsym $mod+h resize shrink width 32 px or 5 ppt
+bindsym $mod+l resize grow width 32 px or 5 ppt
+
+##### workspaces 1–9：view / move（dwm TAGKEYS）#####
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Next workspace next
+bindsym $mod+Prior workspace prev
+
+bindsym $mod+Shift+0 move container to workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+bindsym $mod+comma focus output left
+bindsym $mod+period focus output right
+bindsym $mod+Shift+comma move container to output left
+bindsym $mod+Shift+period move container to output right
+
+bindsym XF86AudioRaiseVolume exec --no-startup-id "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && pkill -RTMIN+12 i3blocks"
+bindsym XF86AudioLowerVolume exec --no-startup-id "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && pkill -RTMIN+12 i3blocks"
+bindsym XF86AudioMute exec --no-startup-id "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+bindsym XF86MonBrightnessUp exec --no-startup-id "brightnessctl set 10%+ && pkill -RTMIN+11 i3blocks"
+bindsym XF86MonBrightnessDown exec --no-startup-id "brightnessctl set 10%- && pkill -RTMIN+11 i3blocks"
+
+bindsym Print exec ~/script/screen_shot.sh
+
+##### dwm Mod+Shift+q quit #####
+bindsym $mod+Shift+q exit
+
+bar {
+	tray_dbusmenu enable
+    position top
+    status_command i3blocks
+    font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
+    separator_symbol " | "
+    colors {
+        background #222222
+        statusline #bbbbbb
+        separator  #444444
+        focused_workspace  #ff0000 #ff0000 #eeeeee
+        active_workspace   #444444 #222222 #bbbbbb
+        inactive_workspace #222222 #222222 #bbbbbb
+        urgent_workspace   #ff0000 #ff0000 #eeeeee
+    }
+}
+
+#windows rule
+for_window [title="^Live Caption$"] floating enable, border pixel 1, sticky enable
+
+input type:keyboard {
+    xkb_layout "us"
+    repeat_delay 200
+    repeat_rate 35
+}
+
+input type:touchpad {
     natural_scroll enabled
+    tap enabled 
 }
-
-input "type:pointer" {
-    # accel_profile flat
-    pointer_accel 0
-}
-
-#window rule
-
-
 

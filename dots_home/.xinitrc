@@ -14,8 +14,6 @@ snixembed --fork &
 dunst &
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 # udiskie &
-# feh --bg-scale "$(cat ~/script/wallpaper_dir)" &
-# picom -b &
 fcitx5 -d &
 clipmenud &
 # dwmblocks &
@@ -24,7 +22,6 @@ clipmenud &
 # nm-applet &
 # blueman-applet &
 io.github._2dust.v2rayN &
-autotiling &
 
 
 
@@ -38,7 +35,7 @@ wallpaper(){
 	fi
 }
 
-wallpaper
+wallpaper &
 
 
 
@@ -46,7 +43,7 @@ wallpaper
 
 
 
-xset r rate 200 25
+xset r rate 200 35
 xset s 600 &
 xset dpms 605 605 605 &
 xss-lock --transfer-sleep-lock -- i3lock -c 000000 -e &
