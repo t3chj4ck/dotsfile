@@ -4,7 +4,7 @@ export PATH="$PATH:/home/t3chj4ck/script"
 export PATH="$PATH:/home/t3chj4ck/.cargo/bin"
 export XDG_DATA_DIRS="$XDG_DATA_DIRS:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share"
 export EDITOR=nvim
-export DISPLAY=:0
+# export DISPLAY=:0
 export PATH=~/.npm-global/bin:$PATH
 
 

@@ -9,3 +9,6 @@ if [ -f $home/script/wallpaper_dir ]; then
 	pkill swaybg
 	swaybg -i $wallpaper
 fi
+
+
+

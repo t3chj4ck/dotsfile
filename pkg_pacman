@@ -32,6 +32,7 @@ baloo-widgets
 base
 base-devel
 bash
+bash-completion
 bazaar
 bc
 bcg729
@@ -129,6 +130,7 @@ fftw
 file
 filesystem
 findutils
+fish
 flac
 flatpak
 flex
@@ -176,9 +178,6 @@ gpgmepp
 gpm
 graphene
 graphite
-greetd
-greetd-agreety
-greetd-tuigreet
 grep
 grim
 groff
@@ -589,6 +588,7 @@ lua54
 luajit
 lv2
 lvm2
+ly
 lz4
 lzo
 lzop
@@ -602,6 +602,7 @@ md4c
 mdadm
 media-player-info
 mesa
+meson
 ministream
 minizip
 mkinitcpio
@@ -623,6 +624,7 @@ nettle
 networkmanager
 nftables
 nilfs-utils
+ninja
 nload
 node-gyp
 nodejs
@@ -714,6 +716,7 @@ python-platformdirs
 python-requests
 python-setuptools
 python-shtab
+python-tqdm
 python-urllib3
 python-wheel
 qalculate-gtk
@@ -789,6 +792,7 @@ rust
 rutabaga-ffi
 sbc
 sbctl
+scdoc
 sdl2-compat
 sdl2_image
 sdl3
@@ -895,6 +899,7 @@ vmaf
 volume_key
 vte3
 vte-common
+vulkan-headers
 vulkan-icd-loader
 wavpack
 wayland
@@ -956,6 +961,7 @@ xorg-xwininfo
 xsel
 xss-lock
 xvidcore
+xwayland-satellite
 xxhash
 xz
 yajl

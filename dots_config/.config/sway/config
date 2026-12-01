@@ -1,8 +1,8 @@
 workspace "10" output HDMI-A-1
 
-fractional_scale disable
-xwayland zero_scaling enable
-
+# fractional_scale disable
+# xwayland zero_scaling enable
+xwayland force
 
 output eDP-1 scale 1.25
 
@@ -110,7 +110,7 @@ bindsym Print exec ~/script/screen_shot.sh
 bindsym $mod+Shift+q exit
 
 bar {
-	tray_dbusmenu enable
+	# tray_dbusmenu enable
     position top
     status_command i3blocks
     font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
