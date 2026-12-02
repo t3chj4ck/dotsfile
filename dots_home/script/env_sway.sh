@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
-export WLR_XWAYLAND="$HOME/script/satellite-wrapper"
+export WLR_XWAYLAND="$HOME/.local/bin/satellite-wrapper"
 
 export PATH="$PATH:$HOME/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin"
+export PATH="$PATH:$HOME/script"
+
 
 export ALL_PROXY=socks5h://127.0.0.1:10808
 export HTTP_PROXY=http://127.0.0.1:10808
