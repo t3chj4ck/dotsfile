@@ -3,7 +3,7 @@
 WALL_DIR="$HOME/Pictures/wallpaper"
 
 view_and_select() {
-	tmp_file="$HOME/Pictures/wallpaper/tmp_file"
+	tmp_file="$HOME/script/wallpaper_dir"
 	touch "$tmp_file"
 	kitty -e yazi "$WALL_DIR" --chooser-file="$tmp_file"
 	file_path=$(cat $tmp_file)

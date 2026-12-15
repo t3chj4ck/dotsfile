@@ -10,8 +10,8 @@ exec ~/script/sway_start.sh
 
 
 font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
-default_border pixel 2
-default_floating_border pixel 2
+default_border pixel 4
+default_floating_border pixel 4
 # hide_edge_borders smart
 
 # class                 border  bground  text    indicator  child_border
@@ -26,7 +26,7 @@ client.background       #282828
 
 floating_modifier $mod
 
-focus_follows_mouse no
+focus_follows_mouse yes
 workspace_auto_back_and_forth no
 
 # term/menu
@@ -36,9 +36,17 @@ bindsym $mod+Shift+Return exec $term
 # toggle bar
 bindsym $mod+b bar mode toggle
 
+
+
 # focus
-bindsym $mod+j focus next
-bindsym $mod+k focus prev
+bindsym $mod+down focus down
+bindsym $mod+up focus up
+bindsym $mod+right focus right
+bindsym $mod+Shift+right move right
+bindsym $mod+Shift+down move down
+bindsym $mod+Shift+up move up
+bindsym $mod+left focus left
+bindsym $mod+Shift+left move left
 
 bindsym $mod+Shift+r reload
 
@@ -52,7 +60,7 @@ bindsym $mod+Tab workspace back_and_forth
 ##### dwm Alt+F4 killclient #####
 bindsym Mod1+F4 kill
 
-# bindsym $mod+space layout toggle splith tabbed stacking
+# bindsym $mod+s layout stacking
 
 bindsym $mod+t layout toggle splith tabbed
 # dwm Mod+t tile / Mod+f floating / Mod+m monocle
@@ -61,8 +69,9 @@ bindsym $mod+f split toggle
 bindsym $mod+m fullscreen toggle
 # dwm togglefloating
 bindsym $mod+space floating toggle
-bindsym $mod+h resize shrink width 32 px or 5 ppt
-bindsym $mod+l resize grow width 32 px or 5 ppt
+bindsym $mod+minus resize shrink width 32 px or 5 ppt
+bindsym $mod+equal resize grow width 32 px or 5 ppt
+
 
 ##### workspaces 1–9：view / move（dwm TAGKEYS）#####
 bindsym $mod+1 workspace number 1

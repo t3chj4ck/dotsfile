@@ -13,7 +13,5 @@ wl-paste --type text --watch cliphist store &
 io.github._2dust.v2rayN &
 ~/script/swaybg_startup.sh &
 ~/script/wifi_monitor.sh &
-
-exec swayidle -w \
-    timeout 300 'swaylock -f -c 000000' \
-    before-sleep 'swaylock -f -c 000000'
+autotiling --limit 2 &
+hypridle &

@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-home=$HOME
-kitty -e yazi $home/Pictures/wallpaper/ --chooser-file=$home/script/wallpaper_dir
+kitty -e yazi $HOME/Pictures/wallpaper/ --chooser-file=$HOME/script/wallpaper_dir
 
 
-wallpaper=$(cat $home/script/wallpaper_dir)
+wallpaper=$(cat $HOME/script/wallpaper_dir)
 
-if [ -f $home/script/wallpaper_dir ]; then
+if [ -f $HOME/script/wallpaper_dir ]; then
 	pkill swaybg
-	swaybg -i $wallpaper
+	swaybg -i $wallpaper -m fill
 fi
 
 

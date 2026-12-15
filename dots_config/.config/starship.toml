@@ -6,14 +6,14 @@ palette = "catppuccin_mocha"
 
 # custom format
 format = """
-[╭─ $time──$nix_shell───────────── $memory_usage ──╌╌ $nodejs$python$golang$ocaml $fill ╌╌─╮](overlay0)
+[╭─ $time──$nix_shell───────────── $memory_usage ──╌╌ $python$golang$ocaml $fill ╌╌─╮](overlay0)
 [├╌](overlay0)$sudo$username$hostname$localip$directory$git_branch$git_status$git_commit$git_metrics [$fill $cmd_duration ┘](overlay0)
 [╰─ $status$character](overlay0) """
 
 #format = '$all$directory$character'
 
-# Wait 10 milliseconds for starship to check files under the current directory.
-scan_timeout = 10
+# Wait 30 milliseconds for starship to check files under the current directory.
+scan_timeout = 30
 command_timeout = 500
 add_newline = true
 
