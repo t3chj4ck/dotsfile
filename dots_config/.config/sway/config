@@ -118,15 +118,15 @@ bar {
     position top
     status_command i3blocks
     font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
-    separator_symbol " | "
+    separator_symbol " "
     colors {
-        background #222222
-        statusline #bbbbbb
-        separator  #444444
-        focused_workspace  #ff0000 #ff0000 #eeeeee
-        active_workspace   #444444 #222222 #bbbbbb
-        inactive_workspace #222222 #222222 #bbbbbb
-        urgent_workspace   #ff0000 #ff0000 #eeeeee
+        background #1e1e2e
+        statusline #cdd6f4
+        separator  #313244
+        focused_workspace  #89b4fa #89b4fa #1e1e2e
+        active_workspace   #45475a #313244 #cdd6f4
+        inactive_workspace #1e1e2e #1e1e2e #7f849c
+        urgent_workspace   #f38ba8 #f38ba8 #1e1e2e
     }
 }
 

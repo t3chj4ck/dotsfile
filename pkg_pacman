@@ -171,7 +171,6 @@ gmp
 gnulib-l10n
 gnupg
 gnutls
-go
 gobject-introspection
 gobject-introspection-runtime
 gparted
@@ -247,7 +246,6 @@ jbigkit
 jdk-openjdk
 jemalloc
 jfsutils
-jq
 json-c
 json-glib
 karchive
@@ -467,6 +465,7 @@ libquadmath
 libraqm
 libraw
 libraw1394
+librice
 librist
 librsvg
 librsync
