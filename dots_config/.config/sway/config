@@ -120,12 +120,12 @@ bar {
     font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
     separator_symbol " "
     colors {
-        background #1e1e2e
+        background #222222
         statusline #cdd6f4
         separator  #313244
-        focused_workspace  #89b4fa #89b4fa #1e1e2e
+        focused_workspace  #f64a4a #f64a4a #1e1e2e
         active_workspace   #45475a #313244 #cdd6f4
-        inactive_workspace #1e1e2e #1e1e2e #7f849c
+        inactive_workspace #1e1e2e #aafde8 #1e1e2e 
         urgent_workspace   #f38ba8 #f38ba8 #1e1e2e
     }
 }
