@@ -9,7 +9,7 @@ set $menu rofi -show run
 exec ~/script/sway_start.sh 
 
 
-font pango:JetBrainsMono Nerd Font, Noto Sans CJK SC, JoyPixels 10
+font pango:Noto Sans CJK SC, JoyPixels 10
 default_border pixel 4
 default_floating_border pixel 4
 # hide_edge_borders smart
