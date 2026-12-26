@@ -1,115 +1,142 @@
 * {
-	/* `otf-font-awesome` is required to be installed for icons */
-	font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-	font-size: 15px;
+    font-family: "Noto Sans CJK SC", "JoyPixels", monospace;
+    font-size: 11px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
+/* Center title bar fill color: warm dark gray #3c3836 (change to #d65d0e if you want full orange bar) */
 window#waybar {
-	background-color: rgba(0, 0, 0, 0.9);
-	border-bottom: 3px solid rgba(255, 255, 255, 0.5);
-	color: #ffffff;
-	transition-property: background-color;
-	transition-duration: .5s;
+    background-color: #3c3836;
+    color: #ebdbb2;
 }
 
-window#waybar.hidden {
-	opacity: 0.2;
-}
-
-/*
 window#waybar.empty {
-    background-color: transparent;
-}
-window#waybar.solo {
-    background-color: #FFFFFF;
-}
-*/
-
-window#waybar.termite {
-	background-color: #3F3F3F;
+    background-color: #282828;
+    color: #a89984;
 }
 
-window#waybar.chromium {
-	background-color: #000000;
-	border: none;
-}
-
-button {
-	/* Use box-shadow instead of border so the text isn't offset */
-	box-shadow: inset 0 -3px transparent;
-	/* Avoid rounded borders under each button name */
-	border: none;
-	border-radius: 0;
-}
-
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
-button:hover {
-	background: inherit;
-	box-shadow: inset 0 -3px #ffffff;
-}
-
-/* you can set a style on hover for any module like this */
-#pulseaudio:hover {
-	background-color: #a37800;
+/* Left tags */
+#workspaces {
+    background-color: #282828;
 }
 
 #workspaces button {
-	padding: 0 5px;
-	background-color: transparent;
-	color: #ffffff;
+    padding: 0 7px;
+    margin: 0;
+    background-color: #282828;
+    color: #a89984;
+}
+
+/* Hollow 4x4 square in top-left corner for inactive occupied tags */
+#workspaces button:not(.empty) {
+    color: #ebdbb2;
+    background-image: linear-gradient(#282828, #282828), linear-gradient(#ebdbb2, #ebdbb2);
+    background-size: 2px 2px, 4px 4px;
+    background-position: 3px 3px, 2px 2px;
+    background-repeat: no-repeat, no-repeat;
+}
+
+#workspaces button.empty {
+    color: #665c54;
 }
 
 #workspaces button:hover {
-	background: rgba(0, 0, 0, 0.2);
+    background-color: #3c3836;
+    color: #ebdbb2;
 }
 
-#workspaces button.focused,
+/* Active tag: matches your #fe8019 window border */
 #workspaces button.active {
-	background-color: #64727D;
-	box-shadow: inset 0 -3px #ffffff;
+    background-color: #fe8019;
+    color: #282828;
+    font-weight: bold;
+}
+
+/* Solid 4x4 square in top-left corner for active occupied tag */
+#workspaces button.active:not(.empty) {
+    background-image: linear-gradient(#282828, #282828);
+    background-size: 4px 4px;
+    background-position: 2px 2px;
+    background-repeat: no-repeat;
 }
 
 #workspaces button.urgent {
-	background-color: #eb4d4b;
+    background-color: #cc241d;
+    color: #fbf1c7;
 }
 
-#mode {
-	background-color: #64727D;
-	box-shadow: inset 0 -3px #ffffff;
+/* Layout symbol []= and submap */
+#custom-layout {
+    background-color: #282828;
+    color: #a89984;
+    padding: 0 6px;
 }
 
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
+#submap {
+    background-color: #fabd2f;
+    color: #282828;
+    padding: 0 6px;
+    font-weight: bold;
+}
+
+/* Window title */
+#window {
+    background-color: transparent;
+    color: #ebdbb2;
+    padding: 0 8px;
+}
+
+window#waybar.empty #window {
+    color: transparent;
+}
+
+/* Right status area */
+.modules-right {
+    background-color: #282828;
+}
+
+#custom-weather,
 #wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#mpd {
-	padding: 0 10px;
-	color: #ffffff;
+#backlight,
+#memory,
+#cpu,
+#battery.power,
+#battery,
+#network,
+#clock,
+#tray {
+    background-color: #282828;
+    color: #a89984;
+    padding: 0 5px;
 }
 
-#window,
-#workspaces {
-	margin: 0 4px;
+#clock {
+    color: #ebdbb2;
 }
 
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left>widget:first-child>#workspaces {
-	margin-left: 0;
+#wireplumber.muted,
+#network.disconnected,
+#network.disabled {
+    color: #665c54;
 }
 
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right>widget:last-child>#workspaces {
-	margin-right: 0;
+#battery.warning:not(.charging) {
+    color: #fabd2f;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #cc241d;
+    color: #fbf1c7;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    background-color: #cc241d;
 }

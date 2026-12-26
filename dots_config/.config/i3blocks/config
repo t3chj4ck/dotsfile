@@ -4,18 +4,18 @@ markup=pango
 color=#1e1e2e
 
 [weather]
-command=$HOME/script/weather.sh
+command=echo " $($HOME/script/weather.sh) "
 interval=3000
 background=#89dceb
 
 [volume]
-command=printf " Vol "; $HOME/script/get_vol.sh
+command=echo " Vol $($HOME/script/get_vol.sh) "
 signal=12
 interval=30
 background=#fab387
 
 [brightness]
-command=printf " Bri "; $HOME/script/backlight.sh
+command=echo " Bri $($HOME/script/backlight.sh) "
 signal=11
 interval=once
 background=#f9e2af
@@ -26,22 +26,22 @@ interval=10
 background=#cba6f7
 
 [cpu]
-command=printf " CPU "; $HOME/script/cpu_usage.sh
+command=echo " CPU $($HOME/script/cpu_usage.sh) "
 interval=10
 background=#a6e3a1
 
 [power]
-command=printf " Power "; $HOME/script/power_status.sh
+command=echo " Power $($HOME/script/power_status.sh) "
 interval=10
 background=#74c7ec
 
 [battery]
-command=printf " Bat "; $HOME/script/bat_capacity.sh
+command=echo " Bat $($HOME/script/bat_capacity.sh) "
 interval=30
 background=#f38ba8
 
 [network]
-command=$HOME/script/wifi_info.sh
+command=echo " $($HOME/script/wifi_info.sh) "
 signal=10
 interval=once
 background=#94e2d5
@@ -51,3 +51,4 @@ command=date "+ %a %Y-%m-%d %H:%M "
 interval=10
 background=#45475a
 color=#cdd6f4
+

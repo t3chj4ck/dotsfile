@@ -1,29 +1,126 @@
 {
-	"include": [
-		"~/.config/waybar/modules.jsonc"
-	],
-	"height": 30,
-	"layer": "top",
-	"position": "top",
-	"modules-left": [
-		"sway/workspaces",
-		"sway/window",
-		"hyprland/workspaces",
-		"hyprland/window"
-	],
-	"modules-center": [
-		"mpris"
-	],
-	"modules-right": [
-		"pulseaudio",
-		"custom/weather",
-		"memory",
-		"temperature",
-		"cpu",
-		"custom/power",
-		"battery",
-		"network",
-		"clock",
-		"tray"
-	]
+    "layer": "top",
+    "position": "top",
+    "height": 22,
+    "spacing": 0,
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/submap",
+        "hyprland/window"
+    ],
+    "modules-right": [
+        "custom/weather",
+        "wireplumber",
+        "backlight",
+        "memory",
+        "cpu",
+        "battery#power",
+        "battery",
+        "network",
+        "clock",
+        "tray"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace=\"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace=\"e-1\" })'",
+        "all-outputs": false,
+        "disable-scroll": false,
+        "persistent-workspaces": {
+            "*": 9
+        }
+    },
+
+    "hyprland/submap": {
+        "format": "[{}]",
+        "tooltip": false
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 60,
+        "separate-outputs": true
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 6
+    },
+
+    "custom/weather": {
+        "exec": "~/script/weather.sh",
+        "format": "{}",
+        "interval": 3000,
+        "tooltip": false
+    },
+
+    "wireplumber": {
+        "format": "Vol {volume}%",
+        "format-muted": "Vol MUTE",
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{node_name} ({volume}%)"
+    },
+
+    "backlight": {
+        "format": "Bri {percent}%",
+        "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+        "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+        "tooltip": false
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "RAM {used:0.1f}G/{total:0.1f}G",
+        "tooltip-format": "{used:0.1f}GiB / {total:0.1f}GiB ({percentage}%)"
+    },
+
+    "cpu": {
+        "interval": 10,
+        "format": "CPU {usage}%",
+        "tooltip": true
+    },
+
+    "battery#power": {
+        "interval": 10,
+        "format": "Pwr {power:.1f}W",
+        "format-charging": "Pwr +{power:.1f}W",
+        "format-discharging": "Pwr -{power:.1f}W",
+        "format-full": "Pwr Full",
+        "format-plugged": "Pwr AC",
+        "tooltip-format": "Power: {power:.2f}W\n{timeTo}"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "Bat {capacity}%",
+        "format-charging": "Bat {capacity}%+",
+        "format-plugged": "Bat {capacity}%",
+        "format-full": "Bat {capacity}%",
+        "tooltip-format": "{timeTo}\nHealth: {health}%"
+    },
+
+    "network": {
+        "interval": 10,
+        "format-wifi": "{essid} {signalStrength}%",
+        "format-ethernet": "{ifname}",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "Offline",
+        "format-disabled": "Wifi Off",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}\n↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\n↓{bandwidthDownBytes} ↑{bandwidthUpBytes}"
+    },
+
+    "clock": {
+        "interval": 10,
+        "format": "{:%a %Y-%m-%d %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    }
 }

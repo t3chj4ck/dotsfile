@@ -17,6 +17,7 @@ amd-ucode
 android-tools
 aom
 appstream
+aquamarine
 archlinux-keyring
 ark
 atkmm
@@ -178,6 +179,7 @@ gperftools
 gpgme
 gpgmepp
 gpm
+gpsd
 graphene
 graphite
 grep
@@ -197,6 +199,7 @@ gtest
 gthumb
 gtk3
 gtk4
+gtk-layer-shell
 gtkmm3
 gtkmm-4.0
 gtksourceview4
@@ -219,11 +222,16 @@ hugo
 hwdata
 hwloc
 hyphen
+hyprcursor
 hyprgraphics
 hypridle
+hyprland
+hyprland-guiutils
 hyprlang
 hyprlock
+hyprtoolkit
 hyprutils
+hyprwire
 i3blocks
 i3lock
 i3status
@@ -247,6 +255,7 @@ jdk-openjdk
 jemalloc
 jfsutils
 json-c
+jsoncpp
 json-glib
 karchive
 kbd
@@ -419,6 +428,7 @@ libmm-glib
 libmnl
 libmodplug
 libmpc
+libmpdclient
 libmtp
 libmysofa
 libnbd
@@ -622,6 +632,7 @@ mpv
 msgpack-c
 mtdev
 mujs
+muparser
 nano
 ncdu
 ncurses
@@ -652,6 +663,7 @@ oniguruma
 openal
 openbsd-netcat
 opencc
+opencode
 opencore-amr
 openexr
 openh264
@@ -702,9 +714,11 @@ poppler
 poppler-qt6
 popt
 portaudio
+pps-tools
 procps-ng
 protobuf
 psmisc
+pugixml
 python
 python-cairo
 python-certifi
@@ -822,6 +836,7 @@ sord
 sound-theme-freedesktop
 source-highlight
 spandsp
+spdlog
 speex
 speexdsp
 spice
@@ -858,6 +873,7 @@ tinysparql
 tlp
 tlp-pd
 tlp-rdw
+tomlplusplus
 tpm2-tss
 tree-sitter
 tree-sitter-c
@@ -903,6 +919,7 @@ vte-common
 vulkan-headers
 vulkan-icd-loader
 wavpack
+waybar
 wayland
 wayland-protocols
 webkitgtk-6.0
