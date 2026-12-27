@@ -5,9 +5,8 @@
     "spacing": 0,
 
     "modules-left": [
-        "hyprland/workspaces",
-        "hyprland/submap",
-        "hyprland/window"
+        "niri/workspaces",
+        "niri/window"
     ],
     "modules-right": [
         "custom/weather",
@@ -22,24 +21,13 @@
         "tray"
     ],
 
-    "hyprland/workspaces": {
-        "format": "{name}",
-        "on-click": "activate",
-        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace=\"e+1\" })'",
-        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace=\"e-1\" })'",
+    "niri/workspaces": {
+        "format": "{value}",
         "all-outputs": false,
-        "disable-scroll": false,
-        "persistent-workspaces": {
-            "*": 9
-        }
+        "disable-click": false
     },
 
-    "hyprland/submap": {
-        "format": "[{}]",
-        "tooltip": false
-    },
-
-    "hyprland/window": {
+    "niri/window": {
         "format": "{title}",
         "max-length": 60,
         "separate-outputs": true

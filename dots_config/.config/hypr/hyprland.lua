@@ -178,7 +178,7 @@ hl.config({
 		},
 
     animations = {
-        enabled = false,
+        enabled = true,
     },
 
     xwayland = {
@@ -326,9 +326,7 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }
 
 -- Clipboard & screenshot & gamma
 hl.bind(mainMod .. " + V",          hl.dsp.exec_cmd([[cliphist list | rofi -dmenu -p "clipboard" | cliphist decode | wl-copy]]))
-hl.bind("Print",                    hl.dsp.exec_cmd("~/script/screen_shot.sh"))
--- Fallback screenshot command if screen_shot.sh depends on swaymsg:
--- hl.bind("Print", hl.dsp.exec_cmd([[bash -c 'grim -g "$(slurp)" - | wl-copy && notify-send "screenshot"']]))
+hl.bind("Print", hl.dsp.exec_cmd([[bash -c 'grim -g "$(slurp)" - | wl-copy && notify-send "screenshot"']]))
 hl.bind(mainMod .. " + ALT + up",   hl.dsp.exec_cmd("~/script/gamma.sh up"))
 hl.bind(mainMod .. " + ALT + down", hl.dsp.exec_cmd("~/script/gamma.sh down"))
 
