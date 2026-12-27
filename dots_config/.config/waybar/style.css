@@ -10,12 +10,12 @@
 }
 
 window#waybar {
-    background-color: #fe8019;
+    background-color: #458588;
     color: #ebdbb2;
 }
 
 window#waybar.empty {
-    background-color: #fe8019;
+    background-color: #458588;
     color: #a89984;
 }
 
@@ -60,7 +60,7 @@ window#waybar.empty {
 }
 
 #workspaces button.focused {
-    background-color: #fe8019;
+    background-color: #458588;
     color: #282828;
     font-weight: bold;
 }

@@ -17,13 +17,13 @@ exec ~/script/swaybg_startup.sh
 exec autotiling --limit 2
 exec hypridle
 
-font pango:Noto Sans CJK SC, JoyPixels 10
-default_border pixel 4
-default_floating_border pixel 4
+# font pango:Noto Sans CJK SC, JoyPixels 10
+default_border pixel 2
+default_floating_border pixel 2
 # hide_edge_borders smart
 
 # class                 border  bground  text    indicator  child_border
-client.focused          #fe8019 #fe8019 #282828 #fabd2f #fe8019
+client.focused          #458588 #458588 #282828 #ebdbb2 #458588
 client.focused_inactive #3c3836 #282828 #a89984 #d3869b #282828
 client.unfocused        #3c3836 #282828 #a89984 #d3869b #282828
 client.urgent           #fb4934 #cc241d #fbf1c7 #fb4934 #cc241d
