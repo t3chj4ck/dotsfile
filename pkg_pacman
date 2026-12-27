@@ -17,7 +17,6 @@ amd-ucode
 android-tools
 aom
 appstream
-aquamarine
 archlinux-keyring
 ark
 atkmm
@@ -49,6 +48,7 @@ boost-libs
 breeze-icons
 brightnessctl
 brotli
+btop
 bubblewrap
 bzip2
 ca-certificates
@@ -222,16 +222,11 @@ hugo
 hwdata
 hwloc
 hyphen
-hyprcursor
 hyprgraphics
 hypridle
-hyprland
-hyprland-guiutils
 hyprlang
 hyprlock
-hyprtoolkit
 hyprutils
-hyprwire
 i3blocks
 i3lock
 i3status
@@ -632,7 +627,6 @@ mpv
 msgpack-c
 mtdev
 mujs
-muparser
 nano
 ncdu
 ncurses
@@ -643,7 +637,6 @@ networkmanager
 nftables
 nilfs-utils
 ninja
-niri
 nload
 node-gyp
 nodejs
@@ -719,7 +712,6 @@ pps-tools
 procps-ng
 protobuf
 psmisc
-pugixml
 python
 python-cairo
 python-certifi
@@ -854,6 +846,7 @@ strace
 sudo
 svt-av1
 swappy
+sway
 swaybg
 syndication
 syntax-highlighting
@@ -874,7 +867,6 @@ tinysparql
 tlp
 tlp-pd
 tlp-rdw
-tomlplusplus
 tpm2-tss
 tree-sitter
 tree-sitter-c

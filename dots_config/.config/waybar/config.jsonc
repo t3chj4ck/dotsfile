@@ -5,8 +5,9 @@
     "spacing": 0,
 
     "modules-left": [
-        "niri/workspaces",
-        "niri/window"
+        "sway/workspaces",
+        "sway/mode",
+        "sway/window"
     ],
     "modules-right": [
         "custom/weather",
@@ -21,16 +22,33 @@
         "tray"
     ],
 
-    "niri/workspaces": {
-        "format": "{value}",
+    "sway/workspaces": {
+        "format": "{name}",
         "all-outputs": false,
-        "disable-click": false
+        "disable-scroll": false,
+        "disable-click": false,
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": []
+        }
     },
 
-    "niri/window": {
+    "sway/mode": {
+        "format": "[{}]",
+        "tooltip": false
+    },
+
+    "sway/window": {
         "format": "{title}",
         "max-length": 60,
-        "separate-outputs": true
+        "all-outputs": false
     },
 
     "tray": {

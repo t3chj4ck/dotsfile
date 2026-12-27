@@ -4,22 +4,21 @@
     border: none;
     border-radius: 0;
     min-height: 0;
+    min-width: 0;
     box-shadow: none;
     text-shadow: none;
 }
 
-/* Center title bar fill color: warm dark gray #3c3836 (change to #d65d0e if you want full orange bar) */
 window#waybar {
-    background-color: #3c3836;
+    background-color: #fe8019;
     color: #ebdbb2;
 }
 
 window#waybar.empty {
-    background-color: #282828;
+    background-color: #fe8019;
     color: #a89984;
 }
 
-/* Left tags */
 #workspaces {
     background-color: #282828;
 }
@@ -31,7 +30,10 @@ window#waybar.empty {
     color: #a89984;
 }
 
-/* Hollow 4x4 square in top-left corner for inactive occupied tags */
+#workspaces button.empty {
+    color: #665c54;
+}
+
 #workspaces button:not(.empty) {
     color: #ebdbb2;
     background-image: linear-gradient(#282828, #282828), linear-gradient(#ebdbb2, #ebdbb2);
@@ -40,24 +42,30 @@ window#waybar.empty {
     background-repeat: no-repeat, no-repeat;
 }
 
-#workspaces button.empty {
-    color: #665c54;
-}
-
-#workspaces button:hover {
+#workspaces button.visible:not(.focused) {
     background-color: #3c3836;
-    color: #ebdbb2;
 }
 
-/* Active tag: matches your #fe8019 window border */
-#workspaces button.active {
+#workspaces button.visible:not(.focused):not(.empty) {
+    background-image: linear-gradient(#3c3836, #3c3836), linear-gradient(#ebdbb2, #ebdbb2);
+}
+
+#workspaces button:not(.focused):not(.urgent):hover {
+    background-color: #3c3836;
+    color: #fbf1c7;
+}
+
+#workspaces button:not(.empty):not(.focused):not(.urgent):hover {
+    background-image: linear-gradient(#3c3836, #3c3836), linear-gradient(#fbf1c7, #fbf1c7);
+}
+
+#workspaces button.focused {
     background-color: #fe8019;
     color: #282828;
     font-weight: bold;
 }
 
-/* Solid 4x4 square in top-left corner for active occupied tag */
-#workspaces button.active:not(.empty) {
+#workspaces button.focused:not(.empty) {
     background-image: linear-gradient(#282828, #282828);
     background-size: 4px 4px;
     background-position: 2px 2px;
@@ -69,24 +77,20 @@ window#waybar.empty {
     color: #fbf1c7;
 }
 
-/* Layout symbol []= and submap */
-#custom-layout {
-    background-color: #282828;
-    color: #a89984;
-    padding: 0 6px;
+#workspaces button.urgent:not(.empty) {
+    background-image: linear-gradient(#cc241d, #cc241d), linear-gradient(#fbf1c7, #fbf1c7);
 }
 
-#submap {
+#mode {
     background-color: #fabd2f;
     color: #282828;
     padding: 0 6px;
     font-weight: bold;
 }
 
-/* Window title */
 #window {
     background-color: transparent;
-    color: #ebdbb2;
+    color: #282828;
     padding: 0 8px;
 }
 
@@ -94,7 +98,6 @@ window#waybar.empty #window {
     color: transparent;
 }
 
-/* Right status area */
 .modules-right {
     background-color: #282828;
 }
@@ -104,32 +107,57 @@ window#waybar.empty #window {
 #backlight,
 #memory,
 #cpu,
-#battery.power,
 #battery,
 #network,
 #clock,
 #tray {
     background-color: #282828;
-    color: #a89984;
+    color: #ebdbb2;
     padding: 0 5px;
 }
 
+#custom-weather,
+#network {
+    color: #8ec07c; /* aqua */
+}
+
+#wireplumber {
+    color: #d3869b; /* purple */
+}
+
+#backlight {
+    color: #fabd2f; /* yellow */
+}
+
+#memory {
+    color: #83a598; /* blue */
+}
+
+#cpu {
+    color: #fe8019; /* orange */
+}
+
+#battery,
+#battery.charging {
+    color: #b8bb26; /* green */
+}
+
 #clock {
-    color: #ebdbb2;
+    color: #fbf1c7; /* fg0 */
 }
 
 #wireplumber.muted,
 #network.disconnected,
 #network.disabled {
-    color: #665c54;
+    color: #665c54; /* bg3 */
 }
 
-#battery.warning:not(.charging) {
-    color: #fabd2f;
+#battery.warning:not(.charging):not(.plugged) {
+    color: #fabd2f; /* yellow */
 }
 
-#battery.critical:not(.charging) {
-    background-color: #cc241d;
+#battery.critical:not(.charging):not(.plugged) {
+    background-color: #cc241d; /* red */
     color: #fbf1c7;
 }
 

@@ -1,0 +1,16 @@
+inside-color=00000000
+inside-ver-color=00000000
+inside-wrong-color=00000000
+inside-clear-color=00000000
+ring-color=ffffff33
+ring-ver-color=00bbbbff
+ring-wrong-color=ff5555ff
+ring-clear-color=99cc99ff
+text-color=ffffffff
+text-wrong-color=ff5555ff
+text-clear-color=99cc99ff
+key-hl-color=880033ff
+bs-hl-color=ff5555ff
+indicator-radius=120
+indicator-thickness=10
+line-uses-inside

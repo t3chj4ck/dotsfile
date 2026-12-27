@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+FLAGS="WaylandPerSurfaceScale,WaylandFractionalScaleV1"
+DST_BIN="$HOME/.local/bin"
+mkdir -p "$DST_BIN"
+
+# 1. Chrome / Chromium 系全局环境变量
+current_env="$(flatpak override --user --show 2>/dev/null | sed -n 's/^CHROME_EXTRA_FLAGS=//p' | head -n1 || true)"
+if [[ "$current_env" != *"WaylandFractionalScaleV1"* ]]; then
+    if [[ "$current_env" == *"--disable-features="* ]]; then
+        new_env="$(printf '%s' "$current_env" | sed -E "s/(--disable-features=[^[:space:]]+)/\1,$FLAGS/")"
+    elif [ -n "$current_env" ]; then
+        new_env="$current_env --disable-features=$FLAGS"
+    else
+        new_env="--disable-features=$FLAGS"
+    fi
+    flatpak override --user --env="CHROME_EXTRA_FLAGS=$new_env"
+    echo "env updated: CHROME_EXTRA_FLAGS=$new_env"
+fi
+
+# 2. 在 ~/.local/bin/ 生成同名包装（优先级高于 flatpak/exports/bin）
+patch_bin() {
+    local app="$1"
+    local dst="$DST_BIN/$app"
+    local tmp
+    tmp="$(mktemp)"
+
+    cat > "$tmp" <<EOF
+#!/bin/sh
+exec /usr/bin/flatpak run $app --disable-features=$FLAGS "\$@"
+EOF
+
+    if ! cmp -s "$tmp" "$dst" 2>/dev/null; then
+        chmod 755 "$tmp"
+        mv "$tmp" "$dst"
+        echo "bin patched: $app"
+    else
+        rm -f "$tmp"
+    fi
+}
+
+while IFS= read -r app; do
+    [ -z "$app" ] && continue
+    files_dir=""
+    for base in "$HOME/.local/share/flatpak/app" "/var/lib/flatpak/app"; do
+        if [ -d "$base/$app/current/active/files" ]; then
+            files_dir="$base/$app/current/active/files"
+            break
+        fi
+    done
+    [ -z "$files_dir" ] && continue
+
+    # 仅处理 Chromium / Electron 应用
+    [ -n "$(find "$files_dir" -name "chrome_100_percent.pak" -print -quit 2>/dev/null)" ] || continue
+
+    if [ -e "$HOME/.local/share/flatpak/exports/bin/$app" ] || [ -e "/var/lib/flatpak/exports/bin/$app" ]; then
+        patch_bin "$app"
+    fi
+done < <(flatpak list --app --columns=application)
