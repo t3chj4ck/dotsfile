@@ -2,6 +2,8 @@ workspace "10" output HDMI-A-1
 
 output eDP-1 scale 1.25
 
+output HDMI-A-1 resolution 1920x1200@60Hz scale 1
+
 set $mod Mod4
 set $term kitty
 set $menu rofi -show run
@@ -15,7 +17,7 @@ exec wl-paste --type text --watch cliphist store
 exec io.github._2dust.v2rayN
 exec ~/script/swaybg_startup.sh
 exec autotiling --limit 2
-exec hypridle
+exec stasis
 
 # font pango:Noto Sans CJK SC, JoyPixels 10
 default_border pixel 2
@@ -30,7 +32,6 @@ client.urgent           #fb4934 #cc241d #fbf1c7 #fb4934 #cc241d
 client.placeholder      #3c3836 #282828 #a89984 #d3869b #282828
 client.background       #282828
 
-# gaps outer 10
 
 floating_modifier $mod
 

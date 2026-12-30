@@ -1,16 +1,42 @@
+color=000000
+ignore-empty-password        # 空密码按回车不触发验证，防止平白多一次错误记录
+
+indicator-idle-visible       # 锁屏后不按键盘也显示圆环（默认全黑，打字才出圈）
+show-failed-attempts         # 在圆圈内显示密码输错次数
+show-keyboard-layout         # 打字时在圆环下方显示当前键盘布局（如 English (US)）
+indicator-caps-lock          # 开启大写锁定时同步变色提示
+
+indicator-radius=120
+indicator-thickness=10
+line-uses-inside
+separator-color=000000ff
+
+# font=sans-serif
+# font-size=24
+
 inside-color=00000000
 inside-ver-color=00000000
 inside-wrong-color=00000000
 inside-clear-color=00000000
+inside-caps-lock-color=00000000
+
 ring-color=ffffff33
 ring-ver-color=00bbbbff
 ring-wrong-color=ff5555ff
 ring-clear-color=99cc99ff
+ring-caps-lock-color=ffb86cff
+
 text-color=ffffffff
+text-ver-color=00bbbbff
 text-wrong-color=ff5555ff
 text-clear-color=99cc99ff
+text-caps-lock-color=ffb86cff
+
 key-hl-color=880033ff
 bs-hl-color=ff5555ff
-indicator-radius=120
-indicator-thickness=10
-line-uses-inside
+caps-lock-key-hl-color=ffb86cff
+caps-lock-bs-hl-color=ff5555ff
+
+layout-bg-color=00000000
+layout-border-color=00000000
+layout-text-color=ffffffaa
